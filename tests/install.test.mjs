@@ -57,6 +57,8 @@ const output = args[args.indexOf('-o') + 1];
 const profile = process.env.CLAUDE_CONFIG_DIR;
 if (!output || !path.resolve(output).startsWith(path.resolve(profile) + path.sep)) process.exit(91);
 const url = args.find(value => value.startsWith('https://'));
+const prefix = 'https://raw.githubusercontent.com/harmonicabot/harmonica-chat/master/skills/harmonica-chat/';
+if (!url?.startsWith(prefix)) process.exit(92);
 const relative = url.split('/master/')[1];
 fs.copyFileSync(path.join(process.env.INSTALLER_FIXTURE_REPO, relative), output);
 `, { mode: 0o755 });
@@ -93,7 +95,10 @@ bashTest('new installs register hosted HTTP with a runtime key reference and ins
   });
   assert.ok(!JSON.stringify(result.calls).includes(fixtureKey), 'the key must not enter CLI arguments');
   assert.ok(!`${result.stdout}${result.stderr}`.includes(fixtureKey));
-  assert.match(readFileSync(join(result.profile, 'skills/harmonica-chat/SKILL.md'), 'utf8'), /name: harmonica-chat/);
+  assert.equal(
+    readFileSync(join(result.profile, 'skills/harmonica-chat/SKILL.md'), 'utf8'),
+    readFileSync(join(repo, 'skills/harmonica-chat/SKILL.md'), 'utf8'),
+  );
   assert.match(readFileSync(join(result.profile, 'skills/harmonica-chat/reference/onboarding.md'), 'utf8'), /continue_onboarding/);
   const settings = JSON.parse(readFileSync(join(result.profile, 'settings.json'), 'utf8'));
   assert.equal(settings.theme, 'dark');

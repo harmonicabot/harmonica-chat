@@ -3,8 +3,8 @@
 
 set -e
 
-VERSION="3.6.0"
-REPO_URL="https://raw.githubusercontent.com/harmonicabot/harmonica-chat/master"
+VERSION="4.0.0"
+SKILL_URL="https://raw.githubusercontent.com/harmonicabot/harmonica-chat/master/skills/harmonica-chat"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 SKILL_DIR="$CLAUDE_DIR/skills/harmonica-chat"
 SETTINGS_FILE="$CLAUDE_DIR/settings.json"
@@ -86,12 +86,12 @@ fi
 
 # --- 5. Install SKILL.md + reference/ ---
 mkdir -p "$SKILL_DIR/reference"
-curl -fsSL "$REPO_URL/SKILL.md" -o "$SKILL_DIR/SKILL.md"
+curl -fsSL "$SKILL_URL/SKILL.md" -o "$SKILL_DIR/SKILL.md"
 # Clean stale reference files first so removed-upstream files (like templates.md
 # in v3.3.0) don't linger on update.
 rm -f "$SKILL_DIR/reference/"*.md
 for file in "${REFERENCE_FILES[@]}"; do
-  curl -fsSL "$REPO_URL/reference/$file" -o "$SKILL_DIR/reference/$file"
+  curl -fsSL "$SKILL_URL/reference/$file" -o "$SKILL_DIR/reference/$file"
 done
 echo "✓ Installed SKILL.md + ${#REFERENCE_FILES[@]} reference files to $SKILL_DIR"
 

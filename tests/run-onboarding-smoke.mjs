@@ -94,8 +94,9 @@ try {
       const plugin = join(cwd, 'fixture-plugin');
       const skill = harness === 'claude' ? join(plugin, 'skills', 'harmonica-chat') : join(cwd, '.opencode', 'skills', 'harmonica-chat');
       mkdirSync(skill, { recursive: true });
-      copyFileSync(join(repo, 'SKILL.md'), join(skill, 'SKILL.md'));
-      cpSync(join(repo, 'reference'), join(skill, 'reference'), { recursive: true });
+      const sourceSkill = join(repo, 'skills', 'harmonica-chat');
+      copyFileSync(join(sourceSkill, 'SKILL.md'), join(skill, 'SKILL.md'));
+      cpSync(join(sourceSkill, 'reference'), join(skill, 'reference'), { recursive: true });
       if (harness === 'claude') {
         mkdirSync(join(plugin, '.claude-plugin'), { recursive: true });
         writeFileSync(join(plugin, '.claude-plugin', 'plugin.json'), JSON.stringify({ name: 'onboarding-fixture', version: '1.0.0' }));

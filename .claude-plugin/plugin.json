@@ -1,0 +1,11 @@
+{
+  "name": "harmonica",
+  "version": "4.0.0",
+  "description": "Design and manage Harmonica deliberation sessions, from guided setup to follow-up.",
+  "author": {
+    "name": "Harmonica"
+  },
+  "homepage": "https://harmonica.chat",
+  "repository": "https://github.com/harmonicabot/harmonica-chat",
+  "license": "MIT"
+}
