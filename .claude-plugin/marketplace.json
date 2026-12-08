@@ -1,0 +1,13 @@
+{
+  "name": "harmonica-chat",
+  "description": "Harmonica skills for designing and managing deliberation sessions.",
+  "owner": {
+    "name": "Harmonica"
+  },
+  "plugins": [
+    {
+      "name": "harmonica",
+      "source": "./"
+    }
+  ]
+}

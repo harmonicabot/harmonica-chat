@@ -2,8 +2,8 @@
 
 $ErrorActionPreference = "Stop"
 
-$Version = "3.6.0"
-$RepoUrl = "https://raw.githubusercontent.com/harmonicabot/harmonica-chat/master"
+$Version = "4.0.0"
+$SkillUrl = "https://raw.githubusercontent.com/harmonicabot/harmonica-chat/master/skills/harmonica-chat"
 $ClaudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$env:USERPROFILE\.claude" }
 $SkillDir = "$ClaudeDir\skills\harmonica-chat"
 $SettingsFile = "$ClaudeDir\settings.json"
@@ -87,12 +87,12 @@ if ($McpExists) {
 
 # --- 5. Install SKILL.md + reference/ ---
 New-Item -ItemType Directory -Force -Path "$SkillDir\reference" | Out-Null
-Invoke-WebRequest -Uri "$RepoUrl/SKILL.md" -OutFile "$SkillDir\SKILL.md"
+Invoke-WebRequest -Uri "$SkillUrl/SKILL.md" -OutFile "$SkillDir\SKILL.md"
 # Clean stale reference files first so removed-upstream files (like templates.md
 # in v3.3.0) don't linger on update.
 Get-ChildItem -Path "$SkillDir\reference" -Filter "*.md" -ErrorAction SilentlyContinue | Remove-Item -Force
 foreach ($file in $ReferenceFiles) {
-  Invoke-WebRequest -Uri "$RepoUrl/reference/$file" -OutFile "$SkillDir\reference\$file"
+  Invoke-WebRequest -Uri "$SkillUrl/reference/$file" -OutFile "$SkillDir\reference\$file"
 }
 Write-Host "OK Installed SKILL.md + $($ReferenceFiles.Count) reference files to $SkillDir"
 

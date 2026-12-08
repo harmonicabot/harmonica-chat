@@ -8,15 +8,13 @@ Unlike a one-shot session creator, harmonica-chat is a guided designer — it wa
 
 ## Works with
 
-- **[Claude Code](https://claude.ai/code)** — fully supported today, via `~/.claude/skills/harmonica-chat/`. Quick install below.
-- Cursor, Codex, Grok Build, OpenCode, Pi agent, … — the skill is plain Markdown using the [Agent Skills](https://agentskills.io) format. Manual install (copy `SKILL.md` + `reference/` to the agent's skills directory) should work. OpenCode-specific MCP mapping is documented in [`reference/opencode.md`](reference/opencode.md); first-class installers for other harnesses are tracked in [HAR-1231](https://linear.app/harmonica-pro/issue/HAR-1231).
+- **Claude.ai, Claude Desktop, Cowork, and [Claude Code](https://claude.ai/code)** — install the Harmonica plugin from the marketplace below. Claude Code also supports a standalone install.
+- Cursor, Codex, Grok Build, OpenCode, Pi agent, … — the skill uses the [Agent Skills](https://agentskills.io) format. Copy the contents of [`skills/harmonica-chat/`](skills/harmonica-chat/) to your agent's skill directory. See the [OpenCode tool mapping](skills/harmonica-chat/reference/opencode.md) for OpenCode-specific instructions.
 
 ## Prerequisites
 
 - A Harmonica account — [sign up free](https://app.harmonica.chat) if you don't have one.
-- An API key — generate at [Profile > API Keys](https://app.harmonica.chat/profile). You'll get a `hm_live_...` value.
-- [Node.js](https://nodejs.org) on PATH for the installer's permissions update. Hosted MCP does not require a local MCP process.
-- [Claude Code](https://claude.ai/code) on PATH for the installer; manual installation works with other agents.
+- For the standalone installers: [Claude Code](https://claude.ai/code) and [Node.js](https://nodejs.org) on PATH. If you don't already have a Harmonica connection, generate an API key at [Profile > API Keys](https://app.harmonica.chat/profile).
 
 ## Installation
 
@@ -24,7 +22,14 @@ New installations use the hosted MCP endpoint in Harmonica Pro:
 `https://app.harmonica.chat/api/mcp/mcp`. Existing `harmonica` registrations are
 preserved, including local npm and self-hosted connections.
 
-### Quick install — bash (macOS / Linux / Git Bash on Windows)
+### Install as a plugin
+
+- **Claude.ai:** Open **Customize → Plugins → Add → Add marketplace**. Enter `harmonicabot/harmonica-chat`, then add the **Harmonica** plugin.
+- **Claude Code:** Run `/plugin marketplace add harmonicabot/harmonica-chat`, then `/plugin install harmonica@harmonica-chat`. Turn on auto-update for the marketplace in `/plugin` to pick up future releases automatically.
+
+Add the Harmonica connector separately using `https://app.harmonica.chat/api/mcp/mcp`. For Claude.ai, Desktop Chat, and Cowork, see the [Harmonica sign-in steps](https://help.harmonica.chat/api-reference/mcp-server#sign-in-with-your-harmonica-account).
+
+### Quick install as a standalone skill — bash (macOS / Linux / Git Bash on Windows)
 
 ```bash
 export HARMONICA_API_KEY=hm_live_...
@@ -56,8 +61,9 @@ checks alone do not verify a live API connection.
 
 ### OpenCode installation
 
-OpenCode can use the shared skill files directly. Copy `SKILL.md`, `reference/`, and
-`reference/opencode.md` into the OpenCode skills directory, configure hosted MCP in
+OpenCode can use the shared skill files directly. Copy the contents of
+[`skills/harmonica-chat/`](skills/harmonica-chat/) into OpenCode's `harmonica-chat`
+skill directory, configure hosted MCP in
 OpenCode V2's settings under `mcp.servers`, and reload the connection:
 
 ```json
@@ -97,7 +103,7 @@ If you can't run the script or are installing for a non-Claude-Code agent:
    claude mcp add-json harmonica '{"type":"http","url":"https://app.harmonica.chat/api/mcp/mcp","headers":{"Authorization":"Bearer ${HARMONICA_API_KEY}"}}' -s user
    ```
    (or the equivalent for your agent — see its docs for MCP configuration.)
-2. Copy `SKILL.md` and the `reference/` directory to your agent's skills location (Claude Code: `~/.claude/skills/harmonica-chat/`).
+2. Copy the contents of [`skills/harmonica-chat/`](skills/harmonica-chat/) to your agent's `harmonica-chat` skill directory (Claude Code: `~/.claude/skills/harmonica-chat/`).
 3. Restart your agent.
 
 ### Local stdio and self-hosted compatibility
@@ -115,7 +121,7 @@ v3.0.0 moved the install path from `~/.claude/commands/harmonica-chat.md` to `~/
 
 ### Updating (v3.0.0+)
 
-The skill checks for updates on each run and suggests updating if a newer version is available. You can also update manually with the same quick-install command.
+The skill checks for updates when you start guided design without arguments. Update the plugin in your Plugins menu, or re-run the quick-install command for a standalone copy.
 
 ### Why pre-approve read-only MCP tools?
 
@@ -123,7 +129,7 @@ By default Claude Code prompts before running any MCP tool. For harmonica-chat t
 
 ## Usage
 
-Invoke as `/harmonica-chat` (the skill is exposed as a slash command). The entry router parses your input and loads the matching subcommand reference on demand.
+In Claude.ai, type `/` to find the skill. In Claude Code, use `/harmonica:harmonica-chat` for the plugin or `/harmonica-chat` for a standalone install. The examples below use the standalone name; pass the same arguments with the plugin.
 
 ### Guided session design
 
@@ -162,10 +168,10 @@ Reads the project's CLAUDE.md and recent git history to auto-generate session co
 
 ## Architecture
 
-v3.0.0 split the skill into a thin entry router (`SKILL.md`) plus lazy-loaded subcommand references in `reference/`. The router parses your input, decides which reference to load, and follows that reference's instructions.
+The canonical skill lives in `skills/harmonica-chat/`. It has a thin entry router (`SKILL.md`) plus lazy-loaded subcommand references in `reference/`. The repository's root `SKILL.md` is a move notice for older installs.
 
 ```
-harmonica-chat/
+skills/harmonica-chat/
 ├── SKILL.md                  Entry router: prerequisites, design laws, routing, commands menu
 └── reference/
     ├── design.md             Guided session design (14 steps)

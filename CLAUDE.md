@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-harmonica-chat is a Claude Code skill (`/harmonica-chat`) that designs, creates, and manages [Harmonica](https://harmonica.chat) deliberation sessions. It's distributed as a thin entry router (`SKILL.md`) plus lazy-loaded reference files (`reference/*.md`) that users install to `~/.claude/skills/harmonica-chat/`.
+harmonica-chat designs, creates, and manages [Harmonica](https://harmonica.chat) deliberation sessions. The Harmonica plugin and the standalone installers use the same skill under `skills/harmonica-chat/`.
 
 The skill uses Harmonica MCP for API access. New installs default to Pro's hosted
 endpoint, `https://app.harmonica.chat/api/mcp/mcp`. The
@@ -16,8 +16,10 @@ connections, so the key must remain in the environment that launches the agent.
 
 ## Repository Structure
 
-- `SKILL.md` — Entry router (~120 lines). Frontmatter, prerequisites, session design laws, argument routing, commands menu. This file MUST stay thin; subcommand logic lives in `reference/`.
-- `reference/` — subcommand reference files. Loaded on demand by the entry router.
+- `.claude-plugin/` — Plugin and marketplace manifests. The repository root is both the plugin root and the marketplace root. The plugin contains the skill; users add the Harmonica connector separately.
+- Root `SKILL.md` — Move notice for legacy update checks. Keep its v4.0.0 marker and leave it without skill frontmatter.
+- `skills/harmonica-chat/SKILL.md` — Canonical entry router. Frontmatter, prerequisites, session design laws, argument routing, commands menu. Keep it thin; subcommand logic lives in `reference/`.
+- `skills/harmonica-chat/reference/` — Subcommand reference files. Loaded on demand by the entry router.
   - `design.md` — Mode 1: guided session design, 14 steps
   - `accelerated.md` — Mode 2: topic-upfront flow + project-aware creation
   - `status.md`, `check.md`, `summary.md`, `edit.md`, `review.md`, `follow-up.md` — lifecycle commands
@@ -25,13 +27,14 @@ connections, so the key must remain in the environment that launches the agent.
   - `expertise.md` — soft-nudge session design heuristics (goal quality, context calibration, cross-pollination, critical questions)
   - `onboarding.md` — hosted-MCP continuation for a saved Shape C flow; ordinary local-npm sessions stay on existing routes
 
-Templates are NOT in `reference/` — they're fetched at runtime via `mcp__harmonica__list_templates` (harmonica-mcp ≥ 0.11.0). The Harmonica admin panel is the single source of truth; the skill never hardcodes a template list. See [HAR-1227](https://linear.app/harmonica-pro/issue/HAR-1227).
-- `install.sh` / `install.ps1` — One-line installers. Download SKILL.md + all reference files. v3.0.0+ also migrates the legacy v2.x slash-command install (removes `~/.claude/commands/harmonica-chat.md` if present).
+- `install.sh` / `install.ps1` — One-line installers. Download the canonical skill and references from `skills/harmonica-chat/`. They also migrate the legacy v2.x slash-command install (remove `~/.claude/commands/harmonica-chat.md` if present).
 - `docs/plans/` — Design docs for major rewrites (reference only, not part of the product).
+
+Templates are fetched at runtime via `mcp__harmonica__list_templates` (harmonica-mcp ≥ 0.11.0). The skill never hardcodes a template list.
 
 ## How the Skill Works
 
-Triggers when the user invokes `/harmonica-chat` or asks Claude Code to do something matching the description ("design a Harmonica session", "check on the brainstorming session", etc.).
+Triggers when the user invokes the skill (`/harmonica:harmonica-chat` for the plugin in Claude Code, `/harmonica-chat` for a standalone install) or asks for something matching its description ("design a Harmonica session", "check on the brainstorming session", etc.).
 
 The entry router (`SKILL.md`):
 1. Checks the skill version against GitHub and notifies if an update is available
@@ -58,7 +61,7 @@ After session creation (design / accelerated / follow-up / onboarding), the agen
 
 **Metadata language follows the participants (changed 2026-09-30).** This used to be an English-only rule claiming non-Latin characters get corrupted into `???`. A test on 2026-09-30 did not reproduce that. A session created through the MCP with Cyrillic in every field, prompt included, stored it intact, rendered it on the participant page, and the facilitator followed a Cyrillic-only instruction. A second law covers languages with grammatical gender: tell the facilitator to use the neutral register (Russian «вы») and never guess gender from a name.
 
-**Version auto-update.** The version comment near the top of SKILL.md is `<!-- harmonica-chat vX.Y.Z -->`. Guided design checks GitHub and notifies users if outdated; every Harmonica MCP call includes this installed version (without `v`) as `client_version`. Bump the comment on functional changes. The version-check curl uses `grep -m1`, not `head -1`.
+**Version auto-update.** Guided design fetches `skills/harmonica-chat/SKILL.md` from GitHub and reads its `<!-- harmonica-chat vX.Y.Z -->` marker with `grep -m1`. The skill uses the installed version (without `v`) as `client_version`. On a release, bump the canonical marker and `.claude-plugin/plugin.json` together. Old installs still fetch the root `SKILL.md`; its v4.0.0 marker directs them to the new layout.
 
 **Onboarding compatibility.** Dispatch onboarding intent before ordinary preflight, even with a missing flow ID. Its recovery must stay hosted-only; never recommend the local installer. Inspect connected tool schemas: hosted onboarding requires fingerprint and flow parameters, while ordinary local-npm calls omit unsupported fingerprint fields. Reusing design questions does not authorize their ordinary create/retry path.
 
@@ -81,10 +84,10 @@ The restricted Claude profile exposes the candidate skill as an explicit session
 For OpenCode V2, inspect the consumer with `auth list`; current credentials live in SQLite, not legacy `auth.json`. The smoke captures a provider-scoped native `auth export` privately and imports the existing unexpired identity into its temporary DB, with refresh disabled. Never infer a live-auth outage from the legacy file or change the user's authentication to repair that stale-file reading.
 Classify failures from the actual error/final reply, not keyword matches over the whole trace (which contains skill instructions). Preserve the session ID for confirmation turns; report missing tool visibility on resume as an unresolved harness/runtime question, not proof that the hosted Harmonica tool is absent. `--draft-only` limits a ready-flow diagnostic to the proposal/confirmation boundary.
 
-**To test changes**: Run the install script (`bash install.sh`) to copy local SKILL.md + reference/ to `~/.claude/skills/harmonica-chat/`. Then invoke `/harmonica-chat` in Claude Code. The post-commit hook (if configured) does this automatically on commit.
+**To test changes**: Use the offline installer tests above; they exercise local candidate files without running the released installer against your profile. Use `claude plugin validate .` to check the plugin manifests when the command is available.
 Do not run the installer against the user's live profile to test onboarding: it modifies Claude settings and skill files. Use an isolated clean harness profile and the hosted endpoint instead, with explicit authorization for any shared-service restart or credential operation.
 
-**To release**: Merge the reviewed PR into `master`. Users with auto-update enabled will be notified on their next guided design run. Update the version comment in SKILL.md when making functional changes. Use semver:
+**To release**: Merge the reviewed PR into `master` after the release checks. Plugin users can update from the marketplace. Standalone users can update with the installer. Use semver:
 - Patch (v3.0.X) — typo fixes, small clarifications, no behavior change
 - Minor (v3.X.0) — new subcommand, new option, additive change
 - Major (vX.0.0) — install format changes, breaking changes to invocation

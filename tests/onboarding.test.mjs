@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
-const router = read('SKILL.md');
-const onboarding = read('reference/onboarding.md');
+const router = read('skills/harmonica-chat/SKILL.md');
+const onboarding = read('skills/harmonica-chat/reference/onboarding.md');
 
 test('installed skill version and onboarding route are discoverable', () => {
   assert.match(router, /<!-- harmonica-chat v\d+\.\d+\.\d+ -->/);
@@ -35,7 +35,7 @@ test('both installers ship the route without auto-approving its verification wri
     assert.match(source, /"onboarding\.md"/);
     assert.doesNotMatch(source, /mcp__harmonica__continue_onboarding/);
   }
-  assert.match(read('reference/opencode.md'), /tools\.harmonica\.continue_onboarding/);
+  assert.match(read('skills/harmonica-chat/reference/opencode.md'), /tools\.harmonica\.continue_onboarding/);
 });
 
 test('onboarding intent never falls through to ordinary creation or legacy setup', () => {
@@ -43,7 +43,7 @@ test('onboarding intent never falls through to ordinary creation or legacy setup
   assert.match(router, /load \[reference\/onboarding\.md\]\(reference\/onboarding\.md\) before preflight/);
   assert.match(onboarding, /If the flow ID is missing or malformed, ask for the browser-provided flow UUID and stop/);
   assert.match(router, /Onboarding requests follow onboarding\.md's hosted-only recovery/);
-  assert.match(read('reference/opencode.md'), /For onboarding, follow \[onboarding\.md\]\(onboarding\.md\) instead/);
+  assert.match(read('skills/harmonica-chat/reference/opencode.md'), /For onboarding, follow \[onboarding\.md\]\(onboarding\.md\) instead/);
 });
 
 test('ready handoff is validated and template read precedes confirmed creation', () => {
