@@ -79,11 +79,12 @@ Each lifecycle reference handles its own disambiguation; SKILL.md's job is just 
 
 ## Harness Compatibility
 
-The workflow names Harmonica operations semantically. Resolve each operation through the active
-harness's MCP namespace instead of copying Claude Code's tool name literally:
+The workflow refers to Harmonica operations by name. Find each operation in the active
+harness's tools:
 
 | Harness | Harmonica MCP operation form |
 |---|---|
+| Claude.ai, Claude Desktop Chat, Cowork | Find the operation (for example, `list_sessions`) in the Harmonica connector under the name it was added with. |
 | Claude Code | `mcp__harmonica__<operation>` |
 | OpenCode | `tools.harmonica.<operation>` |
 | Codex / Pi agent | Use the namespace shown by the connected MCP server |
@@ -116,23 +117,25 @@ If the fetch fails (network error, timeout), skip silently and proceed — don't
 
 ### MCP Check (ordinary design and lifecycle paths)
 
-Onboarding requests follow onboarding.md's hosted-only recovery instead of the ordinary installer below, including when a connection is absent or fails.
+Onboarding requests follow onboarding.md's hosted-only recovery instead of the setup below, including when a connection is absent or fails.
 
 Check if the Harmonica MCP connection is available by attempting to call the `list_sessions` operation with
 `limit: 1` and the skill fingerprint, using the active harness's namespace from the table above.
 
 If the tool responds successfully, proceed.
 
-If the tool is not available (tool not found, connection error, or similar failure), guide the user through setup. For plugin users, the Harmonica connector is configured separately at `https://app.harmonica.chat/api/mcp/mcp`. For standalone Claude Code users:
+If the tool is missing or the connection fails, give only the steps for the user's app:
 
-> **Harmonica MCP server not found.** The fastest way to fix this:
->
-> ```
-> export HARMONICA_API_KEY=hm_live_...
-> bash <(curl -fsSL https://raw.githubusercontent.com/harmonicabot/harmonica-chat/master/install.sh)
-> ```
->
-> (Get an API key at https://app.harmonica.chat/profile if you don't have one. New installs use hosted MCP; keep the key in the environment that launches your agent. Existing local registrations are preserved. Other harnesses use the hosted setup in the README.)
+- **Claude.ai, Claude Desktop Chat, or Cowork:** Open **Customize → Connectors**. If Harmonica is already listed, connect it if needed and enable it for this conversation. Otherwise, choose **Add → Add custom connector**, enter `https://app.harmonica.chat/api/mcp/mcp`, and follow the [Harmonica sign-in steps](https://help.harmonica.chat/api-reference/mcp-server#sign-in-with-your-harmonica-account). On a Team or Enterprise plan, your organization may need to add the connector first.
+- **Claude Code with the plugin:** Use the [manual connection setup](https://github.com/harmonicabot/harmonica-chat#manual-installation) in the README. You already have the skill through the plugin.
+- **Claude Code with the standalone skill:** Get an API key at [Profile → API Keys](https://app.harmonica.chat/profile), then run the installer from the environment that launches Claude Code. Existing registrations are preserved.
+
+  ```bash
+  export HARMONICA_API_KEY=hm_live_...
+  bash <(curl -fsSL https://raw.githubusercontent.com/harmonicabot/harmonica-chat/master/install.sh)
+  ```
+
+- **Other harnesses:** Follow the [hosted connection setup](https://help.harmonica.chat/api-reference/mcp-server#hosted-endpoint) for your client.
 
 Then STOP. Do not proceed with any other step until the Harmonica MCP connection is available and responding.
 

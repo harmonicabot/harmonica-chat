@@ -27,7 +27,7 @@ preserved, including local npm and self-hosted connections.
 - **Claude.ai:** Open **Customize → Plugins → Add → Add marketplace**. Enter `harmonicabot/harmonica-chat`, then add the **Harmonica** plugin.
 - **Claude Code:** Run `/plugin marketplace add harmonicabot/harmonica-chat`, then `/plugin install harmonica@harmonica-chat`. Turn on auto-update for the marketplace in `/plugin` to pick up future releases automatically.
 
-Add the Harmonica connector separately using `https://app.harmonica.chat/api/mcp/mcp`.
+Add the Harmonica connector separately using `https://app.harmonica.chat/api/mcp/mcp`. For Claude.ai, Desktop Chat, and Cowork, see the [Harmonica sign-in steps](https://help.harmonica.chat/api-reference/mcp-server#sign-in-with-your-harmonica-account).
 
 ### Quick install as a standalone skill — bash (macOS / Linux / Git Bash on Windows)
 
