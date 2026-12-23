@@ -31,7 +31,7 @@ Wait for the user's response. Apply goal quality nudges from [reference/expertis
 
 Ask about context, critical question, cross-pollination, Polls and ratings, Results visibility, and Telegram distribution only if relevant. If the topic and goal give enough signal, you can propose sensible defaults and ask for confirmation rather than asking each one individually. For example:
 
-> I'll skip the context since the topic is self-explanatory, enable cross-pollination since this is a brainstorming session with likely multiple participants, leave Polls and ratings off because the session is open-ended exploration, and set Results visibility to "participants" so completed participants can see what others said. Sound good?
+> I'll skip the context since the topic is self-explanatory, enable cross-pollination since this is a brainstorming session with likely multiple participants, leave Polls and ratings off because the session is open-ended exploration, and set Results visibility to "participants" so everyone who takes part can see what others said. Sound good?
 
 Apply the same defaults as [reference/design.md](design.md) Step 8 for Polls and ratings (enable for prioritisation / scoring / ranking) and Step 9 for Results visibility (default `participants`; `host` only if sensitive / internal review; `public` if explicitly public sense-making).
 

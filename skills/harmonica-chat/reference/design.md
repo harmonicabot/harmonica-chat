@@ -120,10 +120,10 @@ Wait for the user's response.
 
 **Step 9 — Results Visibility:**
 
-Decide who can see aggregated session results after participants finish. Three values:
+Decide who can see aggregated session results. Three values:
 
 - **`host`** — only the session owner can see results. Defaults for private review.
-- **`participants`** — anyone who completed the session sees what others said (drives the end-of-chat "See what others said" link).
+- **`participants`** — anyone who answered at least one question sees what others said, through their own link. In multi-step sessions, only people who finished do. This option also drives the end-of-chat "See what others said" link.
 - **`public`** — anyone with the session URL can see results without participating. Use for public sense-making.
 
 Apply these defaults:
@@ -132,10 +132,10 @@ Apply these defaults:
 - If the session is **distributed to Telegram or shared publicly** (will likely be true if Step 8 cross-pollination is on or distribution is set in Step 10) — strongly suggest `participants`.
 - Otherwise — use `AskUserQuestion`:
 
-  - **Question:** "Who can see the session results once participants finish?"
+  - **Question:** "Who can see the session results?"
   - **Header:** "Results"
   - **Options:**
-    - Label: "Participants (Recommended)" or "Participants", Description: "Anyone who completed the session can see what others said. Drives the end-of-chat 'See what others said' link." *(use "Recommended" for distributed / cross-pollinated sessions)*
+    - Label: "Participants (Recommended)" or "Participants", Description: "Anyone who answered at least one question can see what others said. In multi-step sessions, only people who finished can. Drives the end-of-chat 'See what others said' link." *(use "Recommended" for distributed / cross-pollinated sessions)*
     - Label: "Host only", Description: "Only the session owner sees the aggregated results. Participants only see their own conversation."
     - Label: "Public", Description: "Anyone with the session URL sees results without participating. Use for public sense-making."
 
