@@ -128,7 +128,7 @@ If the tool is missing or the connection fails, give only the steps for the user
 
 - **Claude.ai, Claude Desktop Chat, or Cowork:** Open **Customize → Connectors**. If Harmonica is already listed, connect it if needed and enable it for this conversation. Otherwise, choose **Add → Add custom connector**, enter `https://app.harmonica.chat/api/mcp/mcp`, and follow the [Harmonica sign-in steps](https://help.harmonica.chat/api-reference/mcp-server#sign-in-with-your-harmonica-account). On a Team or Enterprise plan, your organization may need to add the connector first.
 - **Claude Code with the plugin:** Use the [manual connection setup](https://github.com/harmonicabot/harmonica-chat#manual-installation) in the README. You already have the skill through the plugin.
-- **Claude Code with the standalone skill:** Get an API key at [Profile → API Keys](https://app.harmonica.chat/profile), then run the installer from the environment that launches Claude Code. Existing registrations are preserved.
+- **Claude Code with the standalone skill:** Get an API key at [Settings > Integrations > Harmonica API keys](https://app.harmonica.chat/settings?tab=integrations), then run the installer from the environment that launches Claude Code. Existing registrations are preserved.
 
   ```bash
   export HARMONICA_API_KEY=hm_live_...

@@ -60,7 +60,7 @@ if claude mcp get harmonica >/dev/null 2>&1; then
 else
   if [ -z "$HARMONICA_API_KEY" ]; then
     echo "✗ HARMONICA_API_KEY is not set."
-    echo "Get your key at https://app.harmonica.chat/profile (Profile > API Keys > Generate API Key)."
+    echo "Get your key at https://app.harmonica.chat/settings?tab=integrations (Settings > Integrations > Harmonica API keys)."
     echo "Export it in the shell you use to start Claude Code, then re-run:"
     echo "  export HARMONICA_API_KEY=hm_live_..."
     exit 1

@@ -14,7 +14,7 @@ Unlike a one-shot session creator, harmonica-chat is a guided designer — it wa
 ## Prerequisites
 
 - A Harmonica account — [sign up free](https://app.harmonica.chat) if you don't have one.
-- For the standalone installers: [Claude Code](https://claude.ai/code) and [Node.js](https://nodejs.org) on PATH. If you don't already have a Harmonica connection, generate an API key at [Profile > API Keys](https://app.harmonica.chat/profile).
+- For the standalone installers: [Claude Code](https://claude.ai/code) and [Node.js](https://nodejs.org) on PATH. If you don't already have a Harmonica connection, generate an API key at [Settings > Integrations > Harmonica API keys](https://app.harmonica.chat/settings?tab=integrations).
 
 ## Installation
 

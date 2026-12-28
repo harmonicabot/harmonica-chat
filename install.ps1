@@ -60,7 +60,7 @@ if ($McpExists) {
 } else {
   if (-not $env:HARMONICA_API_KEY) {
     Write-Host "X HARMONICA_API_KEY is not set."
-    Write-Host "Get your key at https://app.harmonica.chat/profile (Profile > API Keys > Generate API Key)."
+    Write-Host "Get your key at https://app.harmonica.chat/settings?tab=integrations (Settings > Integrations > Harmonica API keys)."
     Write-Host "Set it in the PowerShell session you use to start Claude Code, then re-run:"
     Write-Host "  `$env:HARMONICA_API_KEY = 'hm_live_...'"
     exit 1
